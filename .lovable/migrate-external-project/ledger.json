@@ -1,0 +1,110 @@
+{
+  "source": "code-archive (Django 5 app 'PantryPal', SQLite locally / Neon Postgres on Vercel)",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Django views, forms, templates, matching/recipes/ai/chef modules",
+      "outcome": "Pages, rules and AI flows rebuilt; walked through in the running app (pantry add/edit/remove, typo and duplicate prompts, curated matches, preferences, AI permission, AI recipe, recipe chat incl. online search, photo scan, recipe box send).",
+      "status": "verified",
+      "next_action": "The demo and Anthropic provider options and the Django admin-free dev helpers were not carried over."
+    },
+    {
+      "capability": "schema",
+      "source": "pantry/models.py: Ingredient, PantryItem, Recipe, RecipeIngredient, IngredientExclusion, ConsentRecord, SavedRecipe, RecipeDelivery",
+      "outcome": "All eight tables recreated in Lovable Cloud with per-user access rules, plus profiles (usernames) and chef_chats (chat state formerly in the session).",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "records: curated catalog",
+      "source": "pantry/data/curated_recipes.json (28 ingredients, 15 recipes)",
+      "outcome": "28 ingredients, 15 recipes, 70 recipe lines seeded and counted.",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "records: user data",
+      "source": "Neon Postgres / db.sqlite3 (not in archive)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request per-table CSV/JSON exports from Neon; run them through the record filter before import."
+    },
+    {
+      "capability": "auth identities",
+      "source": "Django auth users (username + password, optional email); shared 'pantrydemo' account",
+      "outcome": "Replaced by Lovable Auth (email code or password, Google, Lovable). New users choose a username on first sign-in.",
+      "status": "pending",
+      "next_action": "Request user export (id, username, email); build the first-login claim that links a verified email to the imported profile via profiles.legacy_user_id. Accounts without email need an owner decision."
+    },
+    {
+      "capability": "authorization",
+      "source": "login_required + per-user row filters; invite-link sign-up on hosted demo",
+      "outcome": "Signed-in guard on every app page, sign-in check on every server action, per-user row rules. Signed-out visit to /pantry returns to sign-in.",
+      "status": "verified",
+      "next_action": "Second-user isolation was not exercised with a second live account; invite-only sign-up awaits the owner's answer."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Scan photos are sent to the AI provider and never stored",
+      "outcome": "none to migrate",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "external provider: AI",
+      "source": "Google Gemini (google-genai SDK, optional Google Search grounding); Anthropic and demo alternatives",
+      "outcome": "Preserved Google Gemini (gemini-3.8-flash, the original default) through Lovable AI, so no GEMINI_API_KEY is needed. Google Search is used for online recipes; the separate \"Web sources used\" list is not available, per-recipe source links remain.",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "external provider: analytics",
+      "source": "Google Analytics, only when GA_MEASUREMENT_ID is set",
+      "outcome": "not carried over",
+      "status": "pending",
+      "next_action": "Add Google Analytics when a measurement ID and consent wording are supplied."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "none beyond sign-in/sign-up pages",
+      "outcome": "none",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "callbacks and webhooks",
+      "source": "none",
+      "outcome": "none",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "schedules",
+      "source": "none (5-second pantry refresh is in-page polling)",
+      "outcome": "Pantry page refreshes every five seconds while open.",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "secrets",
+      "source": "DJANGO_SECRET_KEY, DATABASE_URL, PANTRYPAL_DEMO_PASSWORD (platform/replaced); GEMINI_API_KEY, GA_MEASUREMENT_ID (user-owned)",
+      "outcome": "DJANGO_SECRET_KEY, DATABASE_URL, PANTRYPAL_DEMO_PASSWORD and GEMINI_API_KEY are no longer needed. No user secret is required.",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "cutover",
+      "source": "Vercel deployment",
+      "outcome": "pending user decision",
+      "status": "pending",
+      "next_action": "Publish here, then retire the Vercel deployment."
+    },
+    {
+      "capability": "verification",
+      "source": "",
+      "outcome": "Build OK, 14 tests pass, browser walk-through done with the app test account; verification records removed.",
+      "status": "pending",
+      "next_action": "Not checked: account deletion, a real hosted sign-in round trip (hosted pages refuse the sandbox address), imported-user first login."
+    }
+  ]
+}

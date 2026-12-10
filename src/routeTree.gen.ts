@@ -10,33 +10,247 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as AuthenticatedChefRouteImport } from './routes/_authenticated/chef'
+import { Route as AuthenticatedPantryRouteImport } from './routes/_authenticated/pantry'
+import { Route as AuthenticatedPreferencesRouteImport } from './routes/_authenticated/preferences'
+import { Route as AuthenticatedRecipeBoxRouteImport } from './routes/_authenticated/recipe-box'
+import { Route as JoinInvitationRouteImport } from './routes/join.$invitation'
+import { Route as AuthenticatedAccountDeleteRouteImport } from './routes/_authenticated/account.delete'
+import { Route as AuthenticatedConsentPurposeRouteImport } from './routes/_authenticated/consent.$purpose'
+import { Route as AuthenticatedItemsAddRouteImport } from './routes/_authenticated/items.add'
+import { Route as AuthenticatedItemsScanRouteImport } from './routes/_authenticated/items.scan'
+import { Route as AuthenticatedRecipesGenerateRouteImport } from './routes/_authenticated/recipes.generate'
+import { Route as AuthenticatedTeamInviteRouteImport } from './routes/_authenticated/team.invite'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as AuthenticatedItemsIdEditRouteImport } from './routes/_authenticated/items.$id.edit'
+import { Route as AuthenticatedItemsIdRemoveRouteImport } from './routes/_authenticated/items.$id.remove'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedChefRoute = AuthenticatedChefRouteImport.update({
+  id: '/chef',
+  path: '/chef',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPantryRoute = AuthenticatedPantryRouteImport.update({
+  id: '/pantry',
+  path: '/pantry',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPreferencesRoute =
+  AuthenticatedPreferencesRouteImport.update({
+    id: '/preferences',
+    path: '/preferences',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRecipeBoxRoute = AuthenticatedRecipeBoxRouteImport.update({
+  id: '/recipe-box',
+  path: '/recipe-box',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const JoinInvitationRoute = JoinInvitationRouteImport.update({
+  id: '/join/$invitation',
+  path: '/join/$invitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAccountDeleteRoute =
+  AuthenticatedAccountDeleteRouteImport.update({
+    id: '/account/delete',
+    path: '/account/delete',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedConsentPurposeRoute =
+  AuthenticatedConsentPurposeRouteImport.update({
+    id: '/consent/$purpose',
+    path: '/consent/$purpose',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedItemsAddRoute = AuthenticatedItemsAddRouteImport.update({
+  id: '/items/add',
+  path: '/items/add',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedItemsScanRoute = AuthenticatedItemsScanRouteImport.update({
+  id: '/items/scan',
+  path: '/items/scan',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRecipesGenerateRoute =
+  AuthenticatedRecipesGenerateRouteImport.update({
+    id: '/recipes/generate',
+    path: '/recipes/generate',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTeamInviteRoute = AuthenticatedTeamInviteRouteImport.update({
+  id: '/team/invite',
+  path: '/team/invite',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedItemsIdEditRoute =
+  AuthenticatedItemsIdEditRouteImport.update({
+    id: '/items/$id/edit',
+    path: '/items/$id/edit',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedItemsIdRemoveRoute =
+  AuthenticatedItemsIdRemoveRouteImport.update({
+    id: '/items/$id/remove',
+    path: '/items/$id/remove',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/chef': typeof AuthenticatedChefRoute
+  '/pantry': typeof AuthenticatedPantryRoute
+  '/preferences': typeof AuthenticatedPreferencesRoute
+  '/recipe-box': typeof AuthenticatedRecipeBoxRoute
+  '/join/$invitation': typeof JoinInvitationRoute
+  '/account/delete': typeof AuthenticatedAccountDeleteRoute
+  '/consent/$purpose': typeof AuthenticatedConsentPurposeRoute
+  '/items/add': typeof AuthenticatedItemsAddRoute
+  '/items/scan': typeof AuthenticatedItemsScanRoute
+  '/recipes/generate': typeof AuthenticatedRecipesGenerateRoute
+  '/team/invite': typeof AuthenticatedTeamInviteRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/items/$id/edit': typeof AuthenticatedItemsIdEditRoute
+  '/items/$id/remove': typeof AuthenticatedItemsIdRemoveRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/chef': typeof AuthenticatedChefRoute
+  '/pantry': typeof AuthenticatedPantryRoute
+  '/preferences': typeof AuthenticatedPreferencesRoute
+  '/recipe-box': typeof AuthenticatedRecipeBoxRoute
+  '/join/$invitation': typeof JoinInvitationRoute
+  '/account/delete': typeof AuthenticatedAccountDeleteRoute
+  '/consent/$purpose': typeof AuthenticatedConsentPurposeRoute
+  '/items/add': typeof AuthenticatedItemsAddRoute
+  '/items/scan': typeof AuthenticatedItemsScanRoute
+  '/recipes/generate': typeof AuthenticatedRecipesGenerateRoute
+  '/team/invite': typeof AuthenticatedTeamInviteRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/items/$id/edit': typeof AuthenticatedItemsIdEditRoute
+  '/items/$id/remove': typeof AuthenticatedItemsIdRemoveRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/_authenticated/chef': typeof AuthenticatedChefRoute
+  '/_authenticated/pantry': typeof AuthenticatedPantryRoute
+  '/_authenticated/preferences': typeof AuthenticatedPreferencesRoute
+  '/_authenticated/recipe-box': typeof AuthenticatedRecipeBoxRoute
+  '/join/$invitation': typeof JoinInvitationRoute
+  '/_authenticated/account/delete': typeof AuthenticatedAccountDeleteRoute
+  '/_authenticated/consent/$purpose': typeof AuthenticatedConsentPurposeRoute
+  '/_authenticated/items/add': typeof AuthenticatedItemsAddRoute
+  '/_authenticated/items/scan': typeof AuthenticatedItemsScanRoute
+  '/_authenticated/recipes/generate': typeof AuthenticatedRecipesGenerateRoute
+  '/_authenticated/team/invite': typeof AuthenticatedTeamInviteRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_authenticated/items/$id/edit': typeof AuthenticatedItemsIdEditRoute
+  '/_authenticated/items/$id/remove': typeof AuthenticatedItemsIdRemoveRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/signup'
+    | '/chef'
+    | '/pantry'
+    | '/preferences'
+    | '/recipe-box'
+    | '/join/$invitation'
+    | '/account/delete'
+    | '/consent/$purpose'
+    | '/items/add'
+    | '/items/scan'
+    | '/recipes/generate'
+    | '/team/invite'
+    | '/api/auth/$'
+    | '/items/$id/edit'
+    | '/items/$id/remove'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/signup'
+    | '/chef'
+    | '/pantry'
+    | '/preferences'
+    | '/recipe-box'
+    | '/join/$invitation'
+    | '/account/delete'
+    | '/consent/$purpose'
+    | '/items/add'
+    | '/items/scan'
+    | '/recipes/generate'
+    | '/team/invite'
+    | '/api/auth/$'
+    | '/items/$id/edit'
+    | '/items/$id/remove'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/login'
+    | '/signup'
+    | '/_authenticated/chef'
+    | '/_authenticated/pantry'
+    | '/_authenticated/preferences'
+    | '/_authenticated/recipe-box'
+    | '/join/$invitation'
+    | '/_authenticated/account/delete'
+    | '/_authenticated/consent/$purpose'
+    | '/_authenticated/items/add'
+    | '/_authenticated/items/scan'
+    | '/_authenticated/recipes/generate'
+    | '/_authenticated/team/invite'
+    | '/api/auth/$'
+    | '/_authenticated/items/$id/edit'
+    | '/_authenticated/items/$id/remove'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  SignupRoute: typeof SignupRoute
+  JoinInvitationRoute: typeof JoinInvitationRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +262,168 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/chef': {
+      id: '/_authenticated/chef'
+      path: '/chef'
+      fullPath: '/chef'
+      preLoaderRoute: typeof AuthenticatedChefRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pantry': {
+      id: '/_authenticated/pantry'
+      path: '/pantry'
+      fullPath: '/pantry'
+      preLoaderRoute: typeof AuthenticatedPantryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/preferences': {
+      id: '/_authenticated/preferences'
+      path: '/preferences'
+      fullPath: '/preferences'
+      preLoaderRoute: typeof AuthenticatedPreferencesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/recipe-box': {
+      id: '/_authenticated/recipe-box'
+      path: '/recipe-box'
+      fullPath: '/recipe-box'
+      preLoaderRoute: typeof AuthenticatedRecipeBoxRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/join/$invitation': {
+      id: '/join/$invitation'
+      path: '/join/$invitation'
+      fullPath: '/join/$invitation'
+      preLoaderRoute: typeof JoinInvitationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/account/delete': {
+      id: '/_authenticated/account/delete'
+      path: '/account/delete'
+      fullPath: '/account/delete'
+      preLoaderRoute: typeof AuthenticatedAccountDeleteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/consent/$purpose': {
+      id: '/_authenticated/consent/$purpose'
+      path: '/consent/$purpose'
+      fullPath: '/consent/$purpose'
+      preLoaderRoute: typeof AuthenticatedConsentPurposeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/items/add': {
+      id: '/_authenticated/items/add'
+      path: '/items/add'
+      fullPath: '/items/add'
+      preLoaderRoute: typeof AuthenticatedItemsAddRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/items/scan': {
+      id: '/_authenticated/items/scan'
+      path: '/items/scan'
+      fullPath: '/items/scan'
+      preLoaderRoute: typeof AuthenticatedItemsScanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/recipes/generate': {
+      id: '/_authenticated/recipes/generate'
+      path: '/recipes/generate'
+      fullPath: '/recipes/generate'
+      preLoaderRoute: typeof AuthenticatedRecipesGenerateRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/team/invite': {
+      id: '/_authenticated/team/invite'
+      path: '/team/invite'
+      fullPath: '/team/invite'
+      preLoaderRoute: typeof AuthenticatedTeamInviteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/items/$id/edit': {
+      id: '/_authenticated/items/$id/edit'
+      path: '/items/$id/edit'
+      fullPath: '/items/$id/edit'
+      preLoaderRoute: typeof AuthenticatedItemsIdEditRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/items/$id/remove': {
+      id: '/_authenticated/items/$id/remove'
+      path: '/items/$id/remove'
+      fullPath: '/items/$id/remove'
+      preLoaderRoute: typeof AuthenticatedItemsIdRemoveRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedChefRoute: typeof AuthenticatedChefRoute
+  AuthenticatedPantryRoute: typeof AuthenticatedPantryRoute
+  AuthenticatedPreferencesRoute: typeof AuthenticatedPreferencesRoute
+  AuthenticatedRecipeBoxRoute: typeof AuthenticatedRecipeBoxRoute
+  AuthenticatedAccountDeleteRoute: typeof AuthenticatedAccountDeleteRoute
+  AuthenticatedConsentPurposeRoute: typeof AuthenticatedConsentPurposeRoute
+  AuthenticatedItemsAddRoute: typeof AuthenticatedItemsAddRoute
+  AuthenticatedItemsScanRoute: typeof AuthenticatedItemsScanRoute
+  AuthenticatedRecipesGenerateRoute: typeof AuthenticatedRecipesGenerateRoute
+  AuthenticatedTeamInviteRoute: typeof AuthenticatedTeamInviteRoute
+  AuthenticatedItemsIdEditRoute: typeof AuthenticatedItemsIdEditRoute
+  AuthenticatedItemsIdRemoveRoute: typeof AuthenticatedItemsIdRemoveRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedChefRoute: AuthenticatedChefRoute,
+  AuthenticatedPantryRoute: AuthenticatedPantryRoute,
+  AuthenticatedPreferencesRoute: AuthenticatedPreferencesRoute,
+  AuthenticatedRecipeBoxRoute: AuthenticatedRecipeBoxRoute,
+  AuthenticatedAccountDeleteRoute: AuthenticatedAccountDeleteRoute,
+  AuthenticatedConsentPurposeRoute: AuthenticatedConsentPurposeRoute,
+  AuthenticatedItemsAddRoute: AuthenticatedItemsAddRoute,
+  AuthenticatedItemsScanRoute: AuthenticatedItemsScanRoute,
+  AuthenticatedRecipesGenerateRoute: AuthenticatedRecipesGenerateRoute,
+  AuthenticatedTeamInviteRoute: AuthenticatedTeamInviteRoute,
+  AuthenticatedItemsIdEditRoute: AuthenticatedItemsIdEditRoute,
+  AuthenticatedItemsIdRemoveRoute: AuthenticatedItemsIdRemoveRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
+  SignupRoute: SignupRoute,
+  JoinInvitationRoute: JoinInvitationRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

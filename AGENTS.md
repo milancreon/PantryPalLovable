@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (PantryPal, migrated from a Django app)
+
+- Pure rules live in `src/lib/matching.ts`, `recipes.ts`, `validate.ts` and `rules.ts`, with tests in `src/test/pantry-rules.test.ts`. Why: they are ports of the original Python modules and must stay testable without a database.
+- All data access goes through server functions in `src/lib/pantry.functions.ts` that use `requireSupabaseAuth` and the signed-in user's client; pages fetch with `useQuery` in components, not loaders. Why: row rules apply per user and the server render has no user token.
+- The service-role client is used only to resolve shared catalog ingredients, look up a recipient by username, write profiles and recipe deliveries, and delete an account. Why: the shared catalog holds names other users typed, which must never reach another user's browser.
+- Sign-in is Lovable Auth (`lovable.auth`); never call `supabase.auth`. Signed-in pages live under `src/routes/_authenticated/`, whose layout also asks new users for a username. Why: recipe sharing is addressed by username.
+- AI calls go through `generateJson` in `src/lib/ai.server.ts` with no automatic retries and no timeout; every AI recipe passes `validateRecipe` before display or saving. Why: the original spec forbids showing unchecked recipes or retrying silently.
+- Page styling is the original stylesheet, carried into `src/styles.css` as plain class rules below the Tailwind setup; new pages reuse those classes. Why: keeps the migrated look identical.
+- Integer IDs are kept for catalog, pantry and recipe tables. Why: records exported from the original database keep their IDs on import.
