@@ -27,14 +27,14 @@
       "source": "Neon Postgres / db.sqlite3 (not in archive)",
       "outcome": "migrate",
       "status": "pending",
-      "next_action": "Request per-table CSV/JSON exports from Neon; run them through the record filter before import."
+      "next_action": "Owner chose 'Skip for now' (2026-12-10); the app starts with no existing records. Resume when exports are attached: Request per-table CSV/JSON exports from Neon; run them through the record filter before import."
     },
     {
       "capability": "auth identities",
       "source": "Django auth users (username + password, optional email); shared 'pantrydemo' account",
       "outcome": "Replaced by Lovable Auth (email code or password, Google, Lovable). New users choose a username on first sign-in.",
       "status": "pending",
-      "next_action": "Request user export (id, username, email); build the first-login claim that links a verified email to the imported profile via profiles.legacy_user_id. Accounts without email need an owner decision."
+      "next_action": "Owner chose 'Skip for now' (2026-12-10); the app starts with no existing records. Resume when exports are attached: Request user export (id, username, email); build the first-login claim that links a verified email to the imported profile via profiles.legacy_user_id. Accounts without email need an owner decision."
     },
     {
       "capability": "authorization",
