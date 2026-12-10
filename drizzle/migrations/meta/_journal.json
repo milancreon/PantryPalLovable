@@ -8,6 +8,13 @@
       "when": 1796871176488,
       "tag": "0000_create_pantrypal_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796872541060,
+      "tag": "0001_limit_recipe_reads_to_live_curated",
+      "breakpoints": true
     }
   ]
 }
