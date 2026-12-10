@@ -41,7 +41,7 @@
       "source": "login_required + per-user row filters; invite-link sign-up on hosted demo",
       "outcome": "Signed-in guard on every app page, sign-in check on every server action, per-user row rules. Signed-out visit to /pantry returns to sign-in.",
       "status": "verified",
-      "next_action": "Second-user isolation was not exercised with a second live account; invite-only sign-up awaits the owner's answer."
+      "next_action": "Second-user isolation was not exercised with a second live account. Sign-up stays open to anyone (owner confirmed)."
     },
     {
       "capability": "uploaded file bytes",
