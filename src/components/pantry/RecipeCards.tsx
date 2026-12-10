@@ -1,18 +1,34 @@
+import { ChefHat, Clock, Sparkles } from "lucide-react";
+
 import type { SavedCard } from "@/lib/pantry.functions";
 import type { Match } from "@/lib/recipes";
 import { CLEANUP_LABELS, EFFORT_LABELS, capFirst } from "@/lib/rules";
 
 export function RecipeMatch({ match }: { match: Match }) {
   const { recipe, cooking } = match;
+  const needed = match.required.length;
+  const have = needed - match.missing.length;
   return (
     <article className="recipe">
       <div className="recipe-header">
         <div>
           <h3>{recipe.title}</h3>
-          <p className="item-meta">
-            {recipe.minutes} min
-            {recipe.effort ? ` · ${EFFORT_LABELS[recipe.effort] ?? recipe.effort}` : ""}
-            {recipe.cleanup ? ` · ${CLEANUP_LABELS[recipe.cleanup] ?? recipe.cleanup}` : ""}
+          <p className="recipe-facts">
+            <span>
+              <Clock size={15} aria-hidden="true" /> {recipe.minutes} min
+            </span>
+            {recipe.effort ? (
+              <span>
+                <ChefHat size={15} aria-hidden="true" />{" "}
+                {EFFORT_LABELS[recipe.effort] ?? recipe.effort}
+              </span>
+            ) : null}
+            {recipe.cleanup ? (
+              <span>
+                <Sparkles size={15} aria-hidden="true" />{" "}
+                {CLEANUP_LABELS[recipe.cleanup] ?? recipe.cleanup}
+              </span>
+            ) : null}
           </p>
         </div>
         {match.missing.length ? (
@@ -23,6 +39,18 @@ export function RecipeMatch({ match }: { match: Match }) {
           <span className="recipe-tag">Pantry match</span>
         )}
       </div>
+      {needed ? (
+        <div className="have">
+          <div className="have-label">
+            <span>
+              You have {have} of {needed}
+            </span>
+          </div>
+          <div className={`have-bar${have < needed ? " partial" : ""}`} aria-hidden="true">
+            <span style={{ width: `${Math.round((have / needed) * 100)}%` }} />
+          </div>
+        </div>
+      ) : null}
       <p className="ingredient-line">
         {match.required.map((name) => (
           <span key={name} className={match.missing.includes(name) ? "missing" : undefined}>
@@ -40,8 +68,12 @@ export function RecipeMatch({ match }: { match: Match }) {
           To buy: <strong>{match.missing.join(", ")}</strong>
         </p>
       ) : null}
-      {match.optionalOther.length ? <p className="item-meta">Optional extras: {match.optionalOther.join(", ")}</p> : null}
-      {match.skipped.length ? <p className="item-meta">Leave out: {match.skipped.join(", ")} (excluded)</p> : null}
+      {match.optionalOther.length ? (
+        <p className="item-meta">Optional extras: {match.optionalOther.join(", ")}</p>
+      ) : null}
+      {match.skipped.length ? (
+        <p className="item-meta">Leave out: {match.skipped.join(", ")} (excluded)</p>
+      ) : null}
       <details>
         <summary>How are we cooking?</summary>
         <div className="cooking-cue">
@@ -83,7 +115,8 @@ export function SavedRecipeCard({ recipe }: { recipe: SavedCard }) {
     <>
       <h3>{recipe.title}</h3>
       <p className="item-meta">
-        {recipe.est_cook_minutes} min{recipe.effort_level ? ` · ${capFirst(recipe.effort_level)} effort` : ""}
+        {recipe.est_cook_minutes} min
+        {recipe.effort_level ? ` · ${capFirst(recipe.effort_level)} effort` : ""}
       </p>
       <details>
         <summary>Ingredients and preparation</summary>

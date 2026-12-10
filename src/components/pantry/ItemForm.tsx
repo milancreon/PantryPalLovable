@@ -11,9 +11,16 @@ interface Props {
   title: string;
   catalog: string[];
   scanned?: boolean;
-  item?: { id: number; displayName: string; storageLocation: string; expirationDate: string | null };
+  item?: {
+    id: number;
+    displayName: string;
+    storageLocation: string;
+    expirationDate: string | null;
+  };
   initialName?: string;
 }
+
+const LOCATION_ICONS: Record<string, string> = { pantry: "🥫", fridge: "🥗", freezer: "❄️" };
 
 type Problem = Extract<SaveItemResult, { ok: false }>;
 type Choice = { useSuggestion?: string; keepAsTyped?: boolean; confirmDuplicate?: string };
@@ -57,7 +64,9 @@ export function ItemForm({ title, catalog, scanned = false, item, initialName = 
         await queryClient.invalidateQueries({ queryKey: ["home"] });
         await navigate({ to: "/pantry", hash: "pantry" });
       })
-      .catch(() => setProblem({ ok: false, displayName: name, formError: "Could not save item. Try again." }))
+      .catch(() =>
+        setProblem({ ok: false, displayName: name, formError: "Could not save item. Try again." }),
+      )
       .finally(() => setBusy(false));
   };
 
@@ -74,7 +83,9 @@ export function ItemForm({ title, catalog, scanned = false, item, initialName = 
       <p className="eyebrow">YOUR INGREDIENTS</p>
       <h1>{title}</h1>
       {scanned ? (
-        <p className="notice-soft">Suggested from your photo. Check and edit it. Nothing is saved until you press Confirm.</p>
+        <p className="notice-soft">
+          Suggested from your photo. Check and edit it. Nothing is saved until you press Confirm.
+        </p>
       ) : (
         <p className="muted">Dates are optional and are reminders only.</p>
       )}
@@ -104,32 +115,59 @@ export function ItemForm({ title, catalog, scanned = false, item, initialName = 
             </div>
           ) : null}
         </div>
-        <div className="form-field">
-          <label htmlFor="storage_location">Store in</label>
-          <select id="storage_location" value={location} onChange={(event) => setLocation(event.target.value)}>
-            {LOCATIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <fieldset className="segmented form-field">
+          <legend>Store in</legend>
+          {LOCATIONS.map((option) => (
+            <label key={option.value}>
+              <input
+                type="radio"
+                name="storage_location"
+                value={option.value}
+                checked={location === option.value}
+                onChange={() => setLocation(option.value)}
+              />
+              <span>
+                <span aria-hidden="true">{LOCATION_ICONS[option.value]}</span> {option.label}
+              </span>
+            </label>
+          ))}
+        </fieldset>
         <div className="form-field">
           <label htmlFor="expiration_date">Date (optional)</label>
-          <input id="expiration_date" type="date" value={date} onChange={(event) => setDate(event.target.value)} />
+          <input
+            id="expiration_date"
+            type="date"
+            value={date}
+            onChange={(event) => setDate(event.target.value)}
+          />
         </div>
         <div className="actions">
           {problem?.suggestion ? (
             <>
-              <button className="button primary" type="button" disabled={busy} onClick={() => submit({ useSuggestion: problem.suggestion ?? "" })}>
+              <button
+                className="button primary"
+                type="button"
+                disabled={busy}
+                onClick={() => submit({ useSuggestion: problem.suggestion ?? "" })}
+              >
                 Use "{problem.suggestion}"
               </button>
-              <button className="button secondary" type="button" disabled={busy} onClick={() => submit({ keepAsTyped: true })}>
+              <button
+                className="button secondary"
+                type="button"
+                disabled={busy}
+                onClick={() => submit({ keepAsTyped: true })}
+              >
                 Keep "{problem.typedName}"
               </button>
             </>
           ) : problem?.duplicate ? (
-            <button className="button primary" type="button" disabled={busy} onClick={() => submit({ confirmDuplicate: problem.duplicate ?? "" })}>
+            <button
+              className="button primary"
+              type="button"
+              disabled={busy}
+              onClick={() => submit({ confirmDuplicate: problem.duplicate ?? "" })}
+            >
               Save another entry
             </button>
           ) : (

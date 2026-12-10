@@ -1,5 +1,11 @@
 /** "Generating…" state with Cancel. After Cancel a late reply is never shown. */
-export function Generating({ label = "Generating…", onCancel }: { label?: string; onCancel: () => void }) {
+export function Generating({
+  label = "Generating…",
+  onCancel,
+}: {
+  label?: string;
+  onCancel: () => void;
+}) {
   return (
     <div className="overlay">
       <div className="overlay-card card" role="status" aria-live="polite">
