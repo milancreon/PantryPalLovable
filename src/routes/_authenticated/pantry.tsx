@@ -1,26 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import {
-  CalendarClock,
-  Camera,
-  Carrot,
-  Pencil,
-  Plus,
-  Sparkles,
-  Trash2,
-  Utensils,
-} from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { CalendarClock, Camera, Carrot, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { Generating } from "@/components/pantry/Generating";
-import { RecipeMatch } from "@/components/pantry/RecipeCards";
+import { RecipeChat } from "@/components/pantry/RecipeChat";
 import { Loading, usePantryView } from "@/components/pantry/Shell";
 import { foodIcon } from "@/lib/food-icon";
 import { useGenerate } from "@/hooks/use-generate";
 import { pageHead } from "@/lib/head";
 import { getHome, type HomeData } from "@/lib/pantry.functions";
-import { LOCATIONS, MODES, formatDate, parseMode, parseTimeLimit, type Mode } from "@/lib/rules";
+import { LOCATIONS, MODES, formatDate, parseMode, type Mode } from "@/lib/rules";
 
 export const Route = createFileRoute("/_authenticated/pantry")({
   validateSearch: (search: Record<string, unknown>): { mode?: "extra"; time?: string } => {
@@ -124,31 +115,15 @@ function ModePicker({
 }
 
 function Dashboard({ data, mode, time }: { data: HomeData; mode: Mode; time: string }) {
-  const navigate = Route.useNavigate();
-  const [draftMode, setDraftMode] = useState<Mode>(mode);
-  const [draftTime, setDraftTime] = useState(time);
   const [aiMode, setAiMode] = useState<Mode>(mode);
   const [aiTime, setAiTime] = useState(time);
   const generate = useGenerate();
-  const { items, matches } = data;
-  const timeOk = time !== "" && !parseTimeLimit(time).error;
+  const { items } = data;
   const view = usePantryView();
   // Phones show one column at a time, so switching starts at the top of it.
   useEffect(() => {
     if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo({ top: 0 });
   }, [view]);
-
-  const applyFilter = (event: FormEvent) => {
-    event.preventDefault();
-    void navigate({
-      to: ".",
-      search: {
-        ...(draftMode === "extra" ? { mode: "extra" as const } : {}),
-        ...(draftTime.trim() ? { time: draftTime.trim() } : {}),
-      },
-      hash: "recipes",
-    });
-  };
 
   return (
     <>
@@ -166,13 +141,6 @@ function Dashboard({ data, mode, time }: { data: HomeData; mode: Mode; time: str
           </div>
           <span>Use soon</span>
           <strong>{data.soonCount}</strong>
-        </div>
-        <div className="stat meals">
-          <div className="stat-icon" aria-hidden="true">
-            <Utensils size={22} />
-          </div>
-          <span>Meal matches</span>
-          <strong>{matches.length}</strong>
         </div>
       </div>
       <div className="columns" data-view={view}>
@@ -252,48 +220,17 @@ function Dashboard({ data, mode, time }: { data: HomeData; mode: Mode; time: str
         </section>
 
         <div className="stack">
-          <section className="card panel" id="recipes">
+          <section className="card panel" id="ai">
             <div className="panel-heading">
               <div>
-                <p className="eyebrow">MADE FOR YOUR PANTRY</p>
-                <h2>What can I make?</h2>
+                <p className="eyebrow">AI-GENERATED</p>
+                <h2>Generate a recipe</h2>
                 <p className="muted">
-                  Curated recipes that use ingredients you've saved. Items to use soon come first.
+                  Ask AI for a new idea from your saved ingredients. Results are checked against
+                  your pantry, exclusions and time limit before they're shown.
                 </p>
               </div>
             </div>
-            <form className="filter" onSubmit={applyFilter}>
-              <ModePicker
-                legend="Ingredients"
-                name="mode"
-                value={draftMode}
-                onChange={setDraftMode}
-              />
-              <label htmlFor="time">
-                Maximum cooking time <span>(optional, 1–120 minutes)</span>
-              </label>
-              <div className="filter-row">
-                <input
-                  id="time"
-                  type="number"
-                  min={1}
-                  max={120}
-                  step={1}
-                  inputMode="numeric"
-                  placeholder="Any time, in minutes"
-                  value={draftTime}
-                  onChange={(event) => setDraftTime(event.target.value)}
-                />
-                <button className="button secondary" type="submit">
-                  Apply
-                </button>
-              </div>
-              {data.timeError ? (
-                <p className="errors" role="alert">
-                  {data.timeError}
-                </p>
-              ) : null}
-            </form>
             <div className="preference-note">
               <span>
                 Leaving out:{" "}
@@ -306,60 +243,6 @@ function Dashboard({ data, mode, time }: { data: HomeData; mode: Mode; time: str
                 {data.exclusionError}
               </p>
             ) : null}
-            {matches.length ? (
-              <div className="recipe-list">
-                {matches.map((match) => (
-                  <RecipeMatch key={match.recipe.id} match={match} />
-                ))}
-              </div>
-            ) : (
-              <div className="empty">
-                <div className="empty-art" aria-hidden="true">
-                  🍳
-                </div>
-                <strong>
-                  {data.exclusionError
-                    ? "Recipes are paused."
-                    : data.timeError
-                      ? "Check your time filter."
-                      : !items.length
-                        ? "Let's fill your pantry first."
-                        : "No matches yet."}
-                </strong>
-                <p>
-                  {!items.length
-                    ? "Add ingredients to find sample meals."
-                    : mode === "have"
-                      ? "Try allowing extra ingredients, adding ingredients, or changing your filters."
-                      : "Try adding ingredients or changing your filters."}
-                </p>
-              </div>
-            )}
-            {data.extraCount > 0 ? (
-              <p className="hint">
-                <Link
-                  to="/pantry"
-                  search={{ mode: "extra", ...(timeOk ? { time } : {}) }}
-                  hash="recipes"
-                >
-                  {data.extraCount} more idea{data.extraCount === 1 ? "" : "s"} if you're happy to
-                  buy an ingredient or two →
-                </Link>
-              </p>
-            ) : null}
-          </section>
-
-          <section className="card panel" id="ai">
-            <div className="panel-heading">
-              <div>
-                <p className="eyebrow">AI-GENERATED</p>
-                <h2>Generate a recipe</h2>
-                <p className="muted">
-                  Ask AI for a new idea from your saved ingredients. Results are checked against
-                  your pantry, exclusions and time limit before they're shown.
-                </p>
-              </div>
-            </div>
             <form
               className="filter"
               onSubmit={(event) => {
@@ -393,13 +276,8 @@ function Dashboard({ data, mode, time }: { data: HomeData; mode: Mode; time: str
                 </button>
               </div>
             </form>
-            <Link className="chat-cta" to="/chef">
-              <strong>Chat with the recipe assistant →</strong>
-              <span>
-                Tell it what you have, ask for something specific, or have it find recipes online.
-              </span>
-            </Link>
           </section>
+          <RecipeChat />
         </div>
       </div>
       {generate.busy ? <Generating onCancel={generate.cancel} /> : null}

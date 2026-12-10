@@ -9,7 +9,11 @@ import type { GenerateResult } from "@/lib/pantry.functions";
 import { capFirst } from "@/lib/rules";
 
 export const Route = createFileRoute("/_authenticated/recipes/generate")({
-  head: () => pageHead("Generated recipe", "An AI recipe from your saved ingredients, checked against your pantry and filters."),
+  head: () =>
+    pageHead(
+      "Generated recipe",
+      "An AI recipe from your saved ingredients, checked against your pantry and filters.",
+    ),
   component: AiRecipe,
 });
 
@@ -33,7 +37,12 @@ function AiRecipe() {
         <h1>Generate a recipe</h1>
         <p className="muted">Ask AI for a new idea from your saved ingredients.</p>
         <div className="actions">
-          <button className="button primary" type="button" disabled={generate.busy} onClick={() => generate.start("have", "")}>
+          <button
+            className="button primary"
+            type="button"
+            disabled={generate.busy}
+            onClick={() => generate.start("have", "")}
+          >
             Generate
           </button>
           <Link className="button secondary" to="/chef">
@@ -62,7 +71,10 @@ function AiRecipe() {
             {recipe.cleanup_level ? ` · ${capFirst(recipe.cleanup_level)} cleanup` : ""}
           </p>
           <span className="recipe-tag ai-tag">
-            AI-generated · {result.mode === "extra" ? "checked against your exclusions" : "checked against your pantry"}
+            AI-generated ·{" "}
+            {result.mode === "extra"
+              ? "checked against your exclusions"
+              : "checked against your pantry"}
           </span>
           <h2 className="subhead">Ingredients</h2>
           <p className="ingredient-line">
@@ -87,13 +99,20 @@ function AiRecipe() {
             ))}
           </ol>
           <p className="footnote">
-            AI recipes are not reviewed by the team. Use your judgement, cook food through, and check labels for allergens.
+            AI recipes are not reviewed by the team. Use your judgement, cook food through, and
+            check labels for allergens.
           </p>
         </>
       ) : (
         <>
           <p className="eyebrow">AI RECIPE</p>
-          <h1>{kind === "unavailable" ? "AI is unavailable" : kind === "rejected" ? "No matching recipe" : "Can't generate yet"}</h1>
+          <h1>
+            {kind === "unavailable"
+              ? "AI is unavailable"
+              : kind === "rejected"
+                ? "No matching recipe"
+                : "Can't generate yet"}
+          </h1>
           <p className="errors" role="alert">
             {result.error}
           </p>
